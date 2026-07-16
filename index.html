@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft for Kids — safe worlds you build by describing them</title>
+<meta name="description" content="A step-by-step guide for parents: build safe, custom Minecraft worlds for your kids by describing them to Claude Code. No coding, no rented server, you keep the guest list.">
+<style>
+  :root{
+    --grass:#5a8f3c; --grass-d:#3f6b28; --ink:#1f2a1c; --muted:#5b6b52;
+    --line:#e2e9da; --chip:#f2f6ec; --sky:#2f6fb0; --sky-d:#245a90;
+    --card:#ffffff; --bg:#f7faf3; --wood:#8a5a3c;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px; }
+  a{ color:var(--sky-d); }
+
+  /* Hero */
+  header.hero{ background:linear-gradient(160deg,#6aa84f,#3f6b28); color:#fff; padding:38px 0 32px; }
+  .blocks{ display:flex; gap:4px; margin-bottom:14px; }
+  .blocks i{ width:16px; height:16px; border-radius:3px; display:block; box-shadow:0 1px 0 rgba(0,0,0,.15); }
+  header.hero h1{ font-size:2.05rem; line-height:1.1; letter-spacing:-.5px; }
+  header.hero .tag{ margin-top:10px; font-size:1.06rem; opacity:.95; font-weight:500; max-width:620px; }
+  .reassure{ background:rgba(255,255,255,.16); border-left:4px solid #fff; border-radius:0 6px 6px 0;
+    padding:11px 15px; margin-top:18px; font-size:.97rem; }
+  .reassure b{ font-weight:700; }
+
+  /* Sections */
+  section{ padding:30px 0; border-bottom:1px solid var(--line); }
+  h2{ font-size:1.5rem; letter-spacing:-.3px; margin-bottom:6px; color:var(--grass-d); }
+  h2 .n{ color:var(--sky); }
+  .lead{ font-size:1.08rem; margin:14px 0; }
+  p{ margin:10px 0; }
+  .intro p{ font-size:1.05rem; }
+
+  ul.need{ list-style:none; margin:14px 0; }
+  ul.need li{ padding:9px 0 9px 30px; position:relative; border-bottom:1px dashed var(--line); }
+  ul.need li:before{ content:"▪"; color:var(--grass); position:absolute; left:8px; top:8px; font-size:1.1rem; }
+  ul.need li b{ color:var(--ink); }
+
+  /* Step cards */
+  .step{ background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(30,42,28,.05); }
+  .step h3{ font-size:1.16rem; display:flex; align-items:baseline; gap:10px; }
+  .step h3 .num{ background:var(--grass); color:#fff; font-size:.85rem; font-weight:700;
+    min-width:26px; height:26px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; }
+  .step p{ margin:9px 0; }
+
+  /* Prompt block with copy */
+  .prompt{ background:var(--chip); border-left:4px solid var(--sky); border-radius:0 8px 8px 0;
+    padding:12px 14px; margin:12px 0; display:flex; gap:12px; align-items:flex-start; justify-content:space-between; }
+  .prompt code{ font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.92rem; color:#243a1c;
+    font-style:normal; line-height:1.45; }
+  .prompt button{ flex:0 0 auto; border:1px solid var(--sky); background:#fff; color:var(--sky-d);
+    font-size:.78rem; font-weight:700; padding:5px 10px; border-radius:7px; cursor:pointer; white-space:nowrap; }
+  .prompt button:active{ background:var(--sky); color:#fff; }
+
+  .callout{ background:#eef5ff; border:1px solid #cfe0f5; border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .callout h3{ color:var(--sky-d); font-size:1.1rem; margin-bottom:6px; }
+  .safe li{ margin:7px 0 7px 4px; }
+  .safe{ padding-left:20px; }
+
+  .play{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .play span{ background:var(--grass); color:#fff; font-size:.9rem; font-weight:600; padding:6px 13px; border-radius:16px; }
+  .play span.b{ background:var(--sky); }
+
+  details{ border:1px solid var(--line); border-radius:10px; padding:4px 16px; margin:10px 0; background:var(--card); }
+  details summary{ font-weight:700; cursor:pointer; padding:11px 0; color:var(--ink); }
+  details p{ padding-bottom:12px; margin-top:0; color:#3a4a32; }
+
+  footer{ padding:30px 0 44px; text-align:center; color:var(--muted); font-size:.95rem; }
+  footer .fun{ color:var(--grass-d); font-weight:800; font-size:1.15rem; display:block; margin-top:6px; }
+  footer a.dl{ display:inline-block; margin-top:16px; background:var(--grass); color:#fff; text-decoration:none;
+    font-weight:700; padding:11px 20px; border-radius:9px; }
+  .disc{ font-size:.82rem; color:#8a9880; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="blocks"><i style="background:#8ec16a"></i><i style="background:#c7e3ad"></i><i style="background:#b6864f"></i><i style="background:#7fb3e0"></i></div>
+    <h1>Minecraft your kids will love.<br>A world you know is safe.</h1>
+    <p class="tag">Build custom Minecraft worlds by describing them to an AI. No coding, no rented server, and you decide exactly who gets in. A step-by-step for parents.</p>
+    <div class="reassure">It runs on a <b>computer you already own</b> — there is no server to rent. The one thing you buy is the kids' <b>Minecraft licences</b>.</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="intro">
+    <p class="lead">Your child wants to play Minecraft online with their friends. You want to know exactly who is in there with them. This is how you get both.</p>
+    <p>A custom Minecraft world, built by describing it in plain English to <b>Claude Code</b> — an AI that does the technical work for you — running from a computer at home, where you hold the guest list. I am not a game developer and I never wrote a line of code. If you can type a sentence and click "approve", you can do this.</p>
+    <p>My kids asked for a waterpark. Twenty minutes later they were riding water slides sixty blocks down a tower, hitting targets for prizes. Before that, a giant robot they climb inside. I would never have had the time or the skill to build any of it by hand.</p>
+  </section>
+
+  <section>
+    <h2>What you'll need</h2>
+    <ul class="need">
+      <li><b>A computer that can stay switched on</b> while the kids play — a spare laptop or Mac is ideal. When it's off, the world simply doesn't exist.</li>
+      <li><b>Minecraft.</b> Each child playing on a computer needs their own paid <b>Java</b> account. Kids on Xbox, PlayStation, Switch or a tablet already own Minecraft on their device and sign in with a free Microsoft account.</li>
+      <li><b>A Claude subscription</b> — that's Claude Code, the AI that installs everything and builds the worlds.</li>
+      <li><b>About an hour</b> for the first-time setup. After that, brand-new worlds take minutes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The steps</h2>
+
+    <div class="step">
+      <h3><span class="num">1</span> Get Claude Code</h3>
+      <p>Claude Code is an AI you talk to in plain English. It can install software, set things up and build your Minecraft worlds — you just review and approve each step. Start at <a href="https://claude.com/claude-code" target="_blank" rel="noopener">claude.com/claude-code</a> and follow the install steps (or ask Claude to walk you through them).</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">2</span> Ask it to set up the server</h3>
+      <p>You don't install or configure anything yourself. You ask, and Claude does the lot — the server software, the settings, the security. This is the properly technical part, and it's the part Claude removes entirely. Paste this:</p>
+      <div class="prompt"><code>Set up a private Minecraft Java server on this computer that my family can join over our home wifi. Keep it safe, and explain what you're doing as you go.</code><button onclick="cp(this)">Copy</button></div>
+      <p>Claude downloads and configures everything, then tells you how the kids join — usually by typing your computer's address into Minecraft's Multiplayer screen.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">3</span> Build your first world</h3>
+      <p>Now the fun part. Describe what you want; Claude builds it, tests it and shows you. Try:</p>
+      <div class="prompt"><code>Build a giant climbable robot with glowing eyes, standing on its own island.</code><button onclick="cp(this)">Copy</button></div>
+      <div class="prompt"><code>Build a waterpark: a tall tower with water slides you ride to the bottom, hitting targets for prizes on the way down.</code><button onclick="cp(this)">Copy</button></div>
+      <p>Ask for anything — a castle, a rollercoaster, a rainbow racetrack, a pirate ship. If your child can picture it, describe it.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">4</span> Play at home</h3>
+      <p>On the same wifi, open Minecraft, go to <b>Multiplayer → Add Server</b>, enter the address Claude gives you, and join. That's it — you're inside your world. This works straight away with no internet setup at all.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">5</span> Invite friends, safely</h3>
+      <p>When you're ready to let friends in, ask Claude to lock the world down first:</p>
+      <div class="prompt"><code>Make the world invite-only — only players I name can join. Log everyone who connects and everything said in chat so I can check afterwards.</code><button onclick="cp(this)">Copy</button></div>
+      <p>This switches on real logins (only genuine Minecraft accounts) and a <b>whitelist</b> — an invite list you control name by name. To add a friend before a playdate, just tell Claude their username:</p>
+      <div class="prompt"><code>Add my son's friend to the invite list — their Minecraft username is TommyMC2015.</code><button onclick="cp(this)">Copy</button></div>
+      <p>Nobody gets in that you didn't add. Even someone who somehow knew your address is refused at the door.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">6</span> Xbox, PlayStation and tablet friends</h3>
+      <p>Console and tablet kids play a slightly different version of Minecraft (called Bedrock). Ask Claude to bridge them in:</p>
+      <div class="prompt"><code>Let my nephew's Xbox join the world too, safely, and tell me what he needs to do.</code><button onclick="cp(this)">Copy</button></div>
+      <p>Claude sets up a free translator so everyone shares the same world. Console friends join through a one-time "add this friend" step that <b>you approve</b> — a nice extra layer, since you're in the loop on every console child who connects. This is the fiddliest part of the whole thing; take it slowly and let Claude guide you through it.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">7</span> Keep an eye on it — and switch it off</h3>
+      <p>Everything that happens is logged on your computer. You can ask any time:</p>
+      <div class="prompt"><code>Show me who joined and what was said in chat while the kids were playing.</code><button onclick="cp(this)">Copy</button></div>
+      <p>And the ultimate off-switch is just closing your laptop. No world runs when your computer is off.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Safety, in plain English</h2>
+    <div class="callout">
+      <ul class="safe">
+        <li>Only <b>real, signed-in Minecraft accounts</b> can connect — no anonymous strangers.</li>
+        <li>A <b>whitelist you control by name</b>. Strangers can't join even if they knew the address.</li>
+        <li><b>Every join and chat message is logged</b> on your own machine, for you to review.</li>
+        <li>Console friends need a <b>friend request you approve</b>.</li>
+        <li>The server <b>only exists while your computer is on</b>. Closing it ends the session.</li>
+      </ul>
+      <p style="margin-bottom:0"><b>One honest gap:</b> no Minecraft setting covers voice chat. Kids often want to talk over Discord or similar while they play — that's a separate conversation to have with them, not something the server controls.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What can they build?</h2>
+    <p>Anything they can picture. Here's a real world I made with my kids, all from plain-English requests:</p>
+    <div class="play">
+      <span>A 70-block climbable robot</span>
+      <span class="b">A waterpark with prize slides</span>
+      <span>Robot statues you walk inside</span>
+      <span class="b">A flying warship with a launch ride</span>
+      <span>A hidden shipwreck to explore</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Common questions</h2>
+    <details><summary>Do I need to be technical?</summary><p>No. You type requests in plain English and approve what Claude does. If something goes wrong, you tell Claude what happened and it fixes it. The whole point is that the technical work is lifted off you.</p></details>
+    <details><summary>Is it really safe?</summary><p>Safety rests on three locks: only real accounts can connect, a name-by-name invite list you control, and full logging of who joined and what was said — plus the off-switch of simply turning your computer off. No setup is magic, but this is the same layered approach used to secure grown-up systems.</p></details>
+    <details><summary>What does it cost?</summary><p>There's no rented server — it runs on a computer you already own. You pay for Minecraft licences (computer players need a Java account; console and tablet kids already own it on their device) and a Claude subscription. That's it.</p></details>
+    <details><summary>Will it look as amazing as the pictures?</summary><p>The worlds are genuinely large and immersive. Polished promo pictures aside, the real thing is blocky Minecraft — which is exactly what the kids are asking for.</p></details>
+    <details><summary>My spare computer isn't very powerful.</summary><p>A modest laptop handles a small family server fine. If it struggles, ask Claude to tune the settings for a lighter load.</p></details>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Made by a parent, with Claude Code.<br>You describe it, Claude builds it, you keep the guest list.</p>
+    <span class="fun">Have fun.</span>
+    <br><a class="dl" href="guide.pdf">Download the one-page version (PDF)</a>
+    <p class="disc">Minecraft is a trademark of Mojang/Microsoft; Claude Code is a product of Anthropic. This is an independent parent's how-to, not affiliated with either.</p>
+  </div>
+</footer>
+
+<script>
+  function cp(btn){
+    var code = btn.previousElementSibling.innerText;
+    navigator.clipboard.writeText(code).then(function(){
+      var t = btn.innerText; btn.innerText = "Copied"; setTimeout(function(){ btn.innerText = t; }, 1400);
+    }).catch(function(){ btn.innerText = "Select & copy"; });
+  }
+</script>
+</body>
+</html>
