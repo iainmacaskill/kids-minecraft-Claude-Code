@@ -4,7 +4,7 @@ A plain-English, step-by-step for parents: build safe, custom Minecraft worlds f
 kids by describing them to **Claude Code**. No coding, no rented server, and you keep the
 guest list.
 
-### 👉 Read the guide: https://iainmacaskill.github.io/kids-minecraft-Claude-Code/
+### 👉 Read the guide: https://iainmacaskill.github.io/kids-minecraft-claude-code/
 
 Also available as a [one-page PDF](guide.pdf).
 
