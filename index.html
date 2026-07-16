@@ -18,15 +18,12 @@
   .wrap{ max-width:760px; margin:0 auto; padding:0 20px; }
   a{ color:var(--sky-d); }
 
-  /* Hero */
-  header.hero{ background:linear-gradient(160deg,#6aa84f,#3f6b28); color:#fff; padding:38px 0 32px; }
-  .blocks{ display:flex; gap:4px; margin-bottom:14px; }
-  .blocks i{ width:16px; height:16px; border-radius:3px; display:block; box-shadow:0 1px 0 rgba(0,0,0,.15); }
-  header.hero h1{ font-size:2.05rem; line-height:1.1; letter-spacing:-.5px; }
-  header.hero .tag{ margin-top:10px; font-size:1.06rem; opacity:.95; font-weight:500; max-width:620px; }
-  .reassure{ background:rgba(255,255,255,.16); border-left:4px solid #fff; border-radius:0 6px 6px 0;
-    padding:11px 15px; margin-top:18px; font-size:.97rem; }
-  .reassure b{ font-weight:700; }
+  /* Hero image banner */
+  header.hero{ background:var(--bg); text-align:center; line-height:0; }
+  .heroimg{ width:100%; max-width:1080px; height:auto; display:inline-block; vertical-align:top; }
+  .reassure-lite{ background:var(--chip); border-left:4px solid var(--grass); border-radius:0 6px 6px 0;
+    padding:12px 15px; margin:22px 0 2px; font-size:1rem; color:var(--ink); }
+  .reassure-lite b{ color:var(--grass-d); font-weight:700; }
 
   /* Sections */
   section{ padding:30px 0; border-bottom:1px solid var(--line); }
@@ -80,16 +77,11 @@
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="blocks"><i style="background:#8ec16a"></i><i style="background:#c7e3ad"></i><i style="background:#b6864f"></i><i style="background:#7fb3e0"></i></div>
-    <h1>Minecraft your kids will love.<br>A world you know is safe.</h1>
-    <p class="tag">Build custom Minecraft worlds by describing them to an AI. No coding, no rented server, and you decide exactly who gets in. A step-by-step for parents.</p>
-    <div class="reassure">It runs on a <b>computer you already own</b> — there is no server to rent. The one thing you buy is the kids' <b>Minecraft licences</b>.</div>
-  </div>
-</header>
+<header class="hero"><img class="heroimg" src="hero.jpg" alt="Amazing for your kids. Safe for you. Custom Minecraft worlds, built by describing them."></header>
 
 <div class="wrap">
+
+  <div class="reassure-lite">It runs on a <b>computer you already own</b> — there is no server to rent. The one thing you buy is the kids' <b>Minecraft licences</b>.</div>
 
   <section class="intro">
     <p class="lead">Your child wants to play Minecraft online with their friends. You want to know exactly who is in there with them. This is how you get both.</p>
